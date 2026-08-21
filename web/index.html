@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MARVIS | Private AI workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/auth.css">
+  <link rel="stylesheet" href="/static/chat.css">
+  <link rel="stylesheet" href="/static/language.css">
+  <link rel="stylesheet" href="/static/workspace.css">
+</head>
+<body>
+  <div id="auth-gate" class="auth-gate hidden">
+    <div class="auth-panel">
+      <div class="brand auth-brand"><span class="brand-mark">M</span><span>MARVIS</span><small>private intelligence</small></div>
+      <span class="eyebrow accent" id="auth-eyebrow">OWNER SETUP</span>
+      <h2 id="auth-title">Your private workspace.</h2>
+      <p id="auth-copy">Create the owner credential that controls devices, tools, memory, and data.</p>
+      <form id="auth-form"><label for="password">Owner password</label><input id="password" type="password" minlength="12" autocomplete="current-password" required><small>At least 12 characters. MARVIS stores only a one-way derived hash.</small><button class="primary" type="submit" id="auth-submit">Create owner account <span>→</span></button><div id="auth-error" class="auth-error"></div></form>
+    </div>
+  </div>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">M</span><span>MARVIS</span><small>private intelligence</small></div>
+      <nav aria-label="Primary navigation">
+        <button class="nav-item active" data-view="overview"><span>◈</span> Command center</button>
+        <button class="nav-item" data-view="chat"><span>✦</span> MARVIS Chat</button>
+        <button class="nav-item" data-view="workspace"><span>⌘</span> Coding workspace</button>
+        <button class="nav-item" data-view="security"><span>◉</span> Security lab</button>
+        <button class="nav-item" data-view="research"><span>↗</span> Deep research</button>
+        <button class="nav-item" data-view="medical"><span>＋</span> Medical information</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="mode-indicator"><i></i><div><strong>LOCAL ONLY MODE</strong><small>No cloud provider configured</small></div></div><button class="lock-button" id="lock">Lock MARVIS</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">Thursday · 20 August 2026</span><h1 id="view-title">Command center</h1></div><div class="top-actions"><button class="icon-button" title="Search">⌕</button><button class="avatar" title="Owner settings">O</button></div></header>
+      <section id="overview" class="view active-view">
+        <div class="welcome"><div><span class="eyebrow accent">OWNER CONTROL / READY</span><h2>Make the next<br><em>good move.</em></h2><p>MARVIS turns intent into controlled, inspectable work. Start with a request, then approve each meaningful step.</p></div><div class="pulse"><span class="pulse-ring"></span><span class="pulse-core">M</span><small>system<br>ready</small></div></div>
+        <div class="grid">
+          <article class="panel project-panel"><div class="panel-heading"><div><span class="eyebrow">PROJECT BUILDER</span><h3>What are we building?</h3></div><span class="step">01 / 03</span></div><textarea id="request" placeholder="Build a hospital management system with appointments, billing, and role-based access..."></textarea><div class="panel-footer"><span class="hint">Plan first · Nothing changes without approval</span><button class="primary" id="create-plan">Create project plan <span>→</span></button></div><div id="plan-result" class="plan-result hidden"></div></article>
+          <article class="panel doctor-panel"><div class="panel-heading"><div><span class="eyebrow">MARVIS DOCTOR</span><h3>System pulse</h3></div><button class="text-button" id="run-doctor">Run check</button></div><div id="diagnostics" class="diagnostics"><div class="loading-line"></div><div class="loading-line short"></div><div class="loading-line"></div></div></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">WORKSPACES</span><h3>Active surfaces</h3></div><button class="text-button">Manage all →</button></div><div class="workspace-row"><div class="workspace-card selected"><span class="workspace-icon orange">⌘</span><div><strong>MARVIS Core</strong><small>Private AI workspace</small></div><b>Open</b></div><div class="workspace-card"><span class="workspace-icon blue">⌁</span><div><strong>New workspace</strong><small>Separate files, chats, memory</small></div><b>＋</b></div></div>
+      </section>
+      <section id="chat" class="view"><div class="chat-shell"><div class="chat-header"><div><span class="eyebrow accent">LOCAL INTELLIGENCE</span><h2>Talk to MARVIS.</h2></div><div class="chat-controls"><label for="language-mode">Response language</label><select id="language-mode"><option value="english">English</option><option value="tamil">Tamil · தமிழ்</option><option value="tanglish">Tanglish · தமிழ் + English</option><option value="hindi">Hindi · हिन्दी</option></select><div class="model-badge" id="model-status">Checking models...</div></div></div><div class="chat-messages" id="chat-messages"><div class="message assistant"><span class="message-label">MARVIS</span><p>Local conversation is ready. Ask me about your code, projects, research, or next step.</p></div></div><form class="chat-composer" id="chat-form"><textarea id="chat-input" rows="2" placeholder="Ask MARVIS anything in your private workspace..." required></textarea><div><span class="composer-hint">Local model · conversation saved locally</span><button class="primary" type="submit" id="chat-submit">Send <span>↑</span></button></div></form><div id="chat-error" class="chat-error"></div></div></section>
+      <section id="workspace" class="view"><div class="empty-view"><span class="big-symbol">⌘</span><span class="eyebrow">AGENTIC CODING WORKSPACE</span><h2>Repository intelligence,<br><em>when you need it.</em></h2><p>Index authorized source into code-aware chunks, then search by file, symbol, or concept. MARVIS will show the exact context it can use.</p><div class="workspace-actions"><button class="primary" id="index-workspace">Index workspace <span>→</span></button><input id="workspace-search" placeholder="Search symbols, files, functions..."><button class="text-button" id="search-workspace">Search</button></div><div id="index-status" class="index-status"></div><pre id="file-list"></pre></div></section>
+      <section id="security" class="view"><div class="empty-view security-view"><span class="big-symbol">◉</span><span class="eyebrow">MARVIS SECURITY LAB</span><h2>Defensive by<br><em>design.</em></h2><p>Authorized target scope, permission-gated tools, audit trails, and evidence-led findings. No random public targeting.</p><div class="security-strip"><span>● Tool permissions</span><span>● Audit events</span><span>● Scope confirmation</span></div></div></section>
+      <section id="research" class="view"><div class="empty-view"><span class="big-symbol">↗</span><span class="eyebrow">DEEP RESEARCH</span><h2>Evidence before<br><em>certainty.</em></h2><p>Research plans will keep sources, dates, citations, assumptions, and uncertainty visible from question to report.</p></div></section>
+      <section id="medical" class="view"><div class="empty-view medical-view"><span class="big-symbol">＋</span><span class="eyebrow">MEDICAL INFORMATION</span><h2>Useful context,<br><em>not a diagnosis.</em></h2><p>Trusted-source retrieval, privacy-aware document handling, and clinician discussion prompts. Medical data stays local unless explicitly sent elsewhere.</p></div></section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+[project]
+name = 'marvis-generated-project'
+dependencies = ['fastapi']

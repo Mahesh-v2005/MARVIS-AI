@@ -1,0 +1,9 @@
+{
+  "modules": [
+    "API layer",
+    "Tests"
+  ],
+  "backend": "Python + FastAPI",
+  "database": "SQLite for local development",
+  "project": "Python Health Demo"
+}
